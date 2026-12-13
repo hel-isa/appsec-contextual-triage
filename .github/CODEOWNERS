@@ -1,0 +1,6 @@
+# Code owners for this repository.
+# GitHub auto-requests these owners on every PR. Review is not required by the
+# ruleset while this is a solo-maintained repo (authors can't approve their own PRs).
+
+*            @hel-isa
+/.github/    @hel-isa
