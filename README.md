@@ -1,5 +1,7 @@
 # AppSec Contextual Triage
 
+[![AppSec pipeline](https://github.com/hel-isa/appsec-contextual-triage/actions/workflows/appsec-pipeline.yml/badge.svg)](https://github.com/hel-isa/appsec-contextual-triage/actions/workflows/appsec-pipeline.yml)
+
 Privacy-first proof of concept for automated AppSec triage in CI/CD.
 
 The project shows how a pipeline can distinguish between a vulnerable package version and a truly reachable exploit path before deciding whether to block or allow a build.
@@ -107,6 +109,8 @@ pip install -r requirements.txt
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+The suite covers the pipeline's core guarantees: the deterministic gate blocks when the sink is present, an LLM answer can never turn a BLOCK into an ALLOW, and Phase 2 fails closed when the local model is unreachable or returns invalid JSON.
 
 ### Run Phase 1
 
