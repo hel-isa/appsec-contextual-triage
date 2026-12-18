@@ -27,6 +27,23 @@ The demo answers that question with two layers:
 
 That makes the project useful for regulated environments where raw source code should stay local and security decisions need to be explainable.
 
+## How a decision is made
+
+```mermaid
+flowchart TD
+    A[SCA alert: pandas 1.5.3<br/>RCE in read_pickle] --> B[Phase 1: deterministic reachability check]
+    B -->|sink found| BLOCK[BLOCK build]
+    B -->|sink not found| C{Phase 2 enabled?}
+    C -->|no| ALLOW[ALLOW build]
+    C -->|yes| D[Local LLM writes audit note<br/>verdict is passed in, not asked for]
+    D -->|valid JSON note| E{Deterministic verdict}
+    D -->|model down or invalid output| BLOCK
+    E -->|BLOCK| BLOCK
+    E -->|ALLOW| ALLOW
+```
+
+The deterministic check is the only thing that decides. The model can explain a verdict but never change it, and if it fails the build fails closed.
+
 ## What this project does
 
 The demo focuses on a known scenario:
