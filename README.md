@@ -106,7 +106,7 @@ Goal: richer contextual reasoning while keeping the final decision local and aud
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - Git
 
 ### Install
