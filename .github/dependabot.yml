@@ -10,6 +10,9 @@ updates:
     groups:
       pip:
         patterns: ["*"]
+    ignore:
+      # Pinned on purpose: pandas 1.5.3 is the demo scenario (see SECURITY.md)
+      - dependency-name: "pandas"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
